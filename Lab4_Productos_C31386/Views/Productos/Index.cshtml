@@ -1,0 +1,35 @@
+﻿@model IEnumerable<Lab4_Productos_C31386.Models.Producto>
+
+<h1>Directorio de Productos</h1>
+
+<p>
+    <a asp-action="Crear" class="btn btn-primary">Agregar Nuevo Producto</a>
+</p>
+
+<hr />
+
+@if (!Model.Any())
+{
+    @* Mensaje obligatorio si la lista está vacía [cite: 21] *@
+    <p>No hay productos registrados.</p>
+}
+else
+{
+    <ul>
+        @foreach (var item in Model)
+        {
+            <li>
+                <strong>@item.Nombre</strong> -
+                @item.Precio.ToString("C2") @* Formato de moneda $0.00  *@
+                (@item.Categoria)
+                
+                <span style="margin-left: 15px;">
+                    @* Enlaces de acción requeridos  *@
+                    <a asp-action="Detalles" asp-route-id="@item.Id">Detalles</a> |
+                    <a asp-action="Editar" asp-route-id="@item.Id">Editar</a> |
+                    <a asp-action="Eliminar" asp-route-id="@item.Id">Eliminar</a>
+                </span>
+            </li>
+        }
+    </ul>
+}

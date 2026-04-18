@@ -1,0 +1,54 @@
+﻿@model Lab4_Productos_C31386.Models.Producto
+
+<div class="container">
+    <h1>Crear Nuevo Producto</h1>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-6">
+            @* El Tag Helper asp-action="Crear" indica a dónde enviar el formulario *@
+            <form asp-action="Crear" method="post">
+                
+                @* Nombre del Producto *@
+                <div class="form-group mb-3">
+                    <label asp-for="Nombre" class="control-label">Nombre del Producto</label>
+                    <input asp-for="Nombre" class="form-control" placeholder="Ej: Laptop Pro" />
+                    @* Muestra mensajes de error en rojo si el campo está vacío [cite: 12, 21] *@
+                    <span asp-validation-for="Nombre" class="text-danger"></span>
+                </div>
+
+                @* Precio del Producto *@
+                <div class="form-group mb-3">
+                    <label asp-for="Precio" class="control-label">Precio</label>
+                    <input asp-for="Precio" type="number" step="0.01" class="form-control" />
+                    <span asp-validation-for="Precio" class="text-danger"></span>
+                </div>
+
+                @* Categoría con el <select> de 4 opciones fijas  *@
+                <div class="form-group mb-3">
+                    <label asp-for="Categoria" class="control-label">Categoría</label>
+                    <select asp-for="Categoria" class="form-control">
+                        <option value="">-- Seleccione una Categoría --</option>
+                        <option value="Electrónica">Electrónica</option>
+                        <option value="Ropa">Ropa</option>
+                        <option value="Hogar">Hogar</option>
+                        <option value="Alimentos">Alimentos</option>
+                    </select>
+                    <span asp-validation-for="Categoria" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mt-4">
+                    <button type="submit" class="btn btn-success">Guardar Producto</button>
+                    <a asp-action="Index" class="btn btn-secondary">Regresar a la Lista</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@* Script necesario para que las validaciones funcionen sin recargar la página [cite: 19, 35] *@
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
